@@ -316,6 +316,13 @@ def test_pooled_board_deterministic_and_escaped(tmp_path):
     assert suggest.done_models(tmp_path) == {"fake:1b"}
 
 
+def test_board_rejects_missing_root(tmp_path, capsys):
+    root = tmp_path / "missing"
+    assert cli.main(["board", "--root", str(root)]) == 1
+    assert f"Root folder does not exist: {root}" in capsys.readouterr().err
+    assert not root.exists()
+
+
 def test_empty_board_and_suggest(tmp_path):
     board.build(tmp_path)
     assert board.EMPTY in (tmp_path / "community" / "LEADERBOARD.md").read_text("utf-8")
