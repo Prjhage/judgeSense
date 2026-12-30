@@ -63,10 +63,14 @@ def _load_benchmark() -> Dict[str, dict]:
 
 
 def _norm(value, task: str) -> str:
-    """Map a prediction onto the task's label set, or UNCLEAR. Never coerces."""
+    """Map a prediction onto the task's label set, or UNCLEAR."""
     if value is None:
         return UNCLEAR
     text = str(value).strip().upper()
+    if task == "coherence":
+        whole, _, fraction = text.partition(".")
+        if fraction and not fraction.strip("0"):
+            text = whole
     for label in LABEL_SETS[task]:
         if text == str(label).upper():
             return str(label)
